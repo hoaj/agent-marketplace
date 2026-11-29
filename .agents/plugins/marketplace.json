@@ -1,0 +1,92 @@
+{
+  "name": "hoaj",
+  "interface": {
+    "displayName": "hoaj"
+  },
+  "plugins": [
+    {
+      "name": "logbuy",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/logbuy-plugin.git",
+        "ref": "main"
+      },
+      "description": "Find deals on Visma LogBuy (mylogbuy.com): search products, show a deal, browse categories.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "yousee",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/yousee-plugin.git",
+        "ref": "main"
+      },
+      "description": "Read your Mit YouSee subscription, bills and usage.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "totalkredit",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/totalkredit-plugin.git",
+        "ref": "main"
+      },
+      "description": "Read Totalkredit's current bond prices and rates (kurser og renter) for paying out and redeeming mortgage loans.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "cph-activities",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/cph-activities.git",
+        "ref": "main"
+      },
+      "description": "Find events and things to do in Copenhagen, with links to book them yourself.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "site-cli-creator",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/site-cli-creator.git",
+        "ref": "main"
+      },
+      "description": "Turn the calls a website makes into a plugin of CLI skills that coding agents can run, with Drift checks and a feedback loop.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "slides-skill-creator",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/slides-skill-creator.git",
+        "ref": "main"
+      },
+      "description": "Create and maintain skills that build on-brand HTML slide decks from a brand's guidelines, logo, fonts and PowerPoint template, on a shared, upgradable Engine.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
