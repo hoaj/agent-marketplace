@@ -5,35 +5,63 @@
     "url": "https://github.com/hoaj"
   },
   "metadata": {
-    "description": "Plugins for coding agents by hoaj: CLI skills for websites, made with site-cli-creator, and the generator itself.",
-    "version": "1.2.0"
+    "description": "Plugins for coding agents by hoaj.",
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "logbuy",
-      "source": "./plugins/logbuy",
-      "description": "Find deals on Visma LogBuy (mylogbuy.com): search products, show a deal, browse categories.",
-      "category": "shopping"
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/logbuy-plugin.git",
+        "ref": "main"
+      },
+      "description": "Find deals on Visma LogBuy (mylogbuy.com): search products, show a deal, browse categories."
+    },
+    {
+      "name": "yousee",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/yousee-plugin.git",
+        "ref": "main"
+      },
+      "description": "Read your Mit YouSee subscription, bills and usage."
+    },
+    {
+      "name": "totalkredit",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/totalkredit-plugin.git",
+        "ref": "main"
+      },
+      "description": "Read Totalkredit's current bond prices and rates (kurser og renter) for paying out and redeeming mortgage loans."
+    },
+    {
+      "name": "cph-activities",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/cph-activities.git",
+        "ref": "main"
+      },
+      "description": "Find events and things to do in Copenhagen, with links to book them yourself."
     },
     {
       "name": "site-cli-creator",
       "source": {
         "source": "url",
-        "url": "https://github.com/hoaj/site-cli-creator.git"
+        "url": "https://github.com/hoaj/site-cli-creator.git",
+        "ref": "main"
       },
-      "description": "Turn the calls a website makes into a plugin of CLI skills that coding agents can run, with Drift checks and a feedback loop.",
-      "homepage": "https://github.com/hoaj/site-cli-creator",
-      "category": "development"
+      "description": "Turn the calls a website makes into a plugin of CLI skills that coding agents can run, with Drift checks and a feedback loop."
     },
     {
-      "name": "yousee",
-      "source": "./plugins/yousee",
-      "description": "Read your Mit YouSee subscription, bills and usage."
-    },
-    {
-      "name": "totalkredit",
-      "source": "./plugins/totalkredit",
-      "description": "Read Totalkredit's current bond prices and rates (kurser og renter) for paying out and redeeming mortgage loans."
+      "name": "slides-skill-creator",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/slides-skill-creator.git",
+        "ref": "main"
+      },
+      "description": "Create and maintain skills that build on-brand HTML slide decks from a brand's guidelines, logo, fonts and PowerPoint template, on a shared, upgradable Engine."
     }
   ]
 }
