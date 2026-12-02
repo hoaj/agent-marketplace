@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hoaj agent marketplace</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Plugins for coding agents by hoaj, and how to install them.">
+<style>
+  :root { --bg: #fff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --card: #f6f8fa; --accent: #0969da; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --card: #151b23; --accent: #4493f8; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tabs button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--fg); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .cmd { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 8px 8px 8px 12px; margin: 6px 0; }
+  .cmd code { flex: 1; overflow-x: auto; white-space: nowrap; font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .cmd button { font: 13px system-ui, sans-serif; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }
+  .plugin { border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 12px 0; }
+  .plugin h3 { margin: 0 0 4px; font-size: 17px; }
+  .plugin h3 a { color: inherit; text-decoration: none; }
+  .plugin h3 a:hover { text-decoration: underline; }
+  footer { margin-top: 48px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>hoaj agent marketplace</h1>
+  <p class="muted">Plugins for coding agents. Pick your agent, add the marketplace once, then install the plugins you want.</p>
+
+  <h2>1. Add the marketplace</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="setup"></div>
+
+  <h2>2. Install a plugin</h2>
+  <div id="plugins"><p class="muted">Loading…</p></div>
+
+  <footer class="muted">
+    Something wrong with a plugin? Ask your agent to “report this”, or open an issue in the plugin’s repo.
+    Source: <a href="https://github.com/hoaj/agent-marketplace">hoaj/agent-marketplace</a>.
+  </footer>
+</main>
+<script>
+const AGENTS = {
+  "Claude Code": { setup: ["/plugin marketplace add hoaj/agent-marketplace"], install: (p) => `/plugin install ${p}@hoaj` },
+  "Copilot CLI": { setup: ["copilot plugin marketplace add hoaj/agent-marketplace"], install: (p) => `copilot plugin install ${p}@hoaj` },
+  "Codex": { setup: ["codex plugin marketplace add hoaj/agent-marketplace"], install: (p) => `codex plugin add ${p}@hoaj` },
+  "Cursor": {
+    note: "Needs a Teams or Enterprise plan. In Cursor: Dashboard → Settings → Plugins → Add Marketplace, and paste:",
+    setup: ["https://github.com/hoaj/agent-marketplace"],
+    install: null,
+  },
+};
+let agent = "Claude Code";
+let plugins = null;
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function command(text) {
+  const button = el("button", { type: "button", textContent: "Copy" });
+  button.onclick = async () => {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "Copied";
+    setTimeout(() => (button.textContent = "Copy"), 1500);
+  };
+  return el("div", { className: "cmd" }, el("code", { textContent: text }), button);
+}
+
+function render() {
+  const a = AGENTS[agent];
+  document.getElementById("tabs").replaceChildren(...Object.keys(AGENTS).map((name) => {
+    const b = el("button", { type: "button", textContent: name });
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(name === agent));
+    b.onclick = () => { agent = name; render(); };
+    return b;
+  }));
+  document.getElementById("setup").replaceChildren(
+    ...(a.note ? [el("p", { className: "muted", textContent: a.note })] : []),
+    ...a.setup.map(command),
+  );
+  if (!plugins) return;
+  document.getElementById("plugins").replaceChildren(...plugins.map((p) => {
+    const repo = p.source.url.replace(/\.git$/, "");
+    return el("div", { className: "plugin" },
+      el("h3", {}, el("a", { href: repo, textContent: p.name })),
+      el("p", { className: "muted", textContent: p.description }),
+      a.install ? command(a.install(p.name)) : el("p", { className: "muted", textContent: "Install it from the Marketplace panel in Cursor." }),
+    );
+  }));
+}
+
+render();
+fetch(".claude-plugin/marketplace.json")
+  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then((m) => { plugins = m.plugins; render(); })
+  .catch(() => {
+    document.getElementById("plugins").replaceChildren(el("p", {}, "Could not load the list. See the ",
+      el("a", { href: "https://github.com/hoaj/agent-marketplace#plugins", textContent: "README" }), "."));
+  });
+</script>
+</body>
+</html>
