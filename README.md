@@ -2,6 +2,8 @@
 
 A marketplace of plugins for coding agents. Each plugin lives in its own repo; this repo is just the catalog.
 
+See the plugins and copy the install commands at https://hoaj.github.io/agent-marketplace/.
+
 ## Plugins
 
 | Plugin | What it does |
