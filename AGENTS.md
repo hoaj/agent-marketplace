@@ -14,5 +14,6 @@ After the plugin's first release, add it to all four files and the README table,
 - Use the full HTTPS URL ending in `.git`: Claude Code's `owner/repo` shorthand clones over SSH, and Cursor requires the `.git`.
 - The listed name must equal the name in the plugin's `plugin.json`. The plugin keeps its own marketplace files, if it has any.
 - A plugin's releases need no change here.
+- The page (`index.html`, on GitHub Pages) reads `.claude-plugin/marketplace.json`, so it needs no change either. `.nojekyll` lets Pages serve that folder.
 
 Never create a repo called `hoaj/plugins`, this repo's old name: it would end GitHub's redirect.
