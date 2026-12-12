@@ -55,6 +55,15 @@
       "description": "List available rental homes from Danish landlords."
     },
     {
+      "name": "facebook-groups",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/facebook-groups-plugin.git",
+        "ref": "main"
+      },
+      "description": "Read the newest posts in public Facebook groups, signed out."
+    },
+    {
       "name": "site-cli-creator",
       "source": {
         "source": "url",
