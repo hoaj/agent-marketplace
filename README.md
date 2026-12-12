@@ -7,7 +7,6 @@ A marketplace of plugins for coding agents. Each plugin lives in its own repo; t
 | Plugin | What it does |
 |---|---|
 | [logbuy](https://github.com/hoaj/logbuy-plugin) | Find deals on Visma LogBuy (mylogbuy.com): search products, show a deal, browse categories. |
-| [yousee](https://github.com/hoaj/yousee-plugin) | Read your Mit YouSee subscription, bills and usage. |
 | [totalkredit](https://github.com/hoaj/totalkredit-plugin) | Read Totalkredit's current bond prices and rates (kurser og renter) for paying out and redeeming mortgage loans. |
 | [cph-activities](https://github.com/hoaj/cph-activities) | Find events and things to do in Copenhagen, with links to book them yourself. |
 | [boligher](https://github.com/hoaj/boligher) | List available rental homes from Danish landlords. |

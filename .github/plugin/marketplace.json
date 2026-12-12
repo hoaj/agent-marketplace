@@ -18,14 +18,6 @@
       "description": "Find deals on Visma LogBuy (mylogbuy.com): search products, show a deal, browse categories."
     },
     {
-      "name": "yousee",
-      "source": {
-        "source": "github",
-        "repo": "hoaj/yousee-plugin"
-      },
-      "description": "Read your Mit YouSee subscription, bills and usage."
-    },
-    {
       "name": "totalkredit",
       "source": {
         "source": "github",
