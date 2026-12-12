@@ -46,6 +46,15 @@
       "description": "Find events and things to do in Copenhagen, with links to book them yourself."
     },
     {
+      "name": "boligher",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/boligher.git",
+        "ref": "main"
+      },
+      "description": "List available rental homes from Danish landlords."
+    },
+    {
       "name": "site-cli-creator",
       "source": {
         "source": "url",
