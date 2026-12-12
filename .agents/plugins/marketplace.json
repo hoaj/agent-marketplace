@@ -61,6 +61,20 @@
       "category": "Productivity"
     },
     {
+      "name": "boligher",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hoaj/boligher.git",
+        "ref": "main"
+      },
+      "description": "List available rental homes from Danish landlords.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "site-cli-creator",
       "source": {
         "source": "url",

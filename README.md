@@ -12,6 +12,7 @@ See the plugins and copy the install commands at https://hoaj.github.io/agent-ma
 | [yousee](https://github.com/hoaj/yousee-plugin) | Read your Mit YouSee subscription, bills and usage. |
 | [totalkredit](https://github.com/hoaj/totalkredit-plugin) | Read Totalkredit's current bond prices and rates (kurser og renter) for paying out and redeeming mortgage loans. |
 | [cph-activities](https://github.com/hoaj/cph-activities) | Find events and things to do in Copenhagen, with links to book them yourself. |
+| [boligher](https://github.com/hoaj/boligher) | List available rental homes from Danish landlords. |
 | [site-cli-creator](https://github.com/hoaj/site-cli-creator) | Turn the calls a website makes into a plugin of CLI skills that coding agents can run, with Drift checks and a feedback loop. |
 | [slides-skill-creator](https://github.com/hoaj/slides-skill-creator) | Create and maintain skills that build on-brand HTML slide decks from a brand's guidelines, logo, fonts and PowerPoint template, on a shared, upgradable Engine. |
 
