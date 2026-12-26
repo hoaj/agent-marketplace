@@ -33,10 +33,10 @@
       "category": "Productivity"
     },
     {
-      "name": "cph-activities",
+      "name": "hvaskerder",
       "source": {
         "source": "url",
-        "url": "https://github.com/hoaj/cph-activities.git",
+        "url": "https://github.com/hoaj/hvaskerder.git",
         "ref": "main"
       },
       "description": "Find events and things to do in Copenhagen, with links to book them yourself.",
